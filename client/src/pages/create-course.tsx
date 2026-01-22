@@ -66,7 +66,8 @@ export default function CreateCoursePage() {
 
   const createMutation = useMutation({
     mutationFn: async (data: CourseFormValues) => {
-      const course = await apiRequest("POST", "/api/courses", data);
+      const res = await apiRequest("POST", "/api/courses", data);
+      const course = await res.json();
       
       for (let i = 0; i < lessons.length; i++) {
         await apiRequest("POST", `/api/courses/${course.id}/lessons`, {
